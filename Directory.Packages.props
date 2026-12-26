@@ -13,6 +13,7 @@
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpVersion)" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="$(SkiaSharpVersion)" />
     <PackageVersion Include="SkiaSharp.NativeAssets.WebAssembly" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="PDFsharp" Version="6.5.1" />
     <PackageVersion Include="PDFtoImage" Version="6.1.0" />
     <PackageVersion Include="RapidOcrNet" Version="4.2.0" />
     <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
