@@ -1,0 +1,35 @@
+# PicMill
+
+[English](README.en.md)
+
+여러 PDF와 이미지를 한 번에 변환하고, 크기를 맞추고, 자르고, 글자를 뽑아내는 Windows용 무료 오픈소스 앱입니다.
+
+> **상태: 계획 단계.** 아직 내려받을 수 있는 앱이 없습니다. 진행 상황은 [마일스톤](https://github.com/lee-dohyun/picmill/milestones)에서 볼 수 있습니다.
+
+## 만들려는 기능
+
+| 기능 | 버전 |
+|---|---|
+| PDF를 PNG·JPG·WebP로 변환, 이미지 형식 일괄 변환 | v0.1 |
+| 이미지 크기 일괄 조정, 일괄 자르기 | v0.2 |
+| 이미지·PDF에서 한국어·영어 글자 추출(OCR) | v0.3 |
+| Microsoft Store 등록 | v1.0 |
+
+그다음에 검토할 기능은 [`idea` 라벨](https://github.com/lee-dohyun/picmill/issues?q=is%3Aissue+is%3Aopen+label%3Aidea)에 모아 둡니다.
+
+## 원칙
+
+- **파일은 PC 밖으로 나가지 않습니다.** 기본 기능은 모두 인터넷 연결 없이 동작합니다.
+- **원본을 덮어쓰지 않습니다.** 결과는 항상 새 파일로 저장합니다.
+- **무료이고 광고가 없습니다.**
+
+## 문서
+
+- [작업 계획](docs/PLAN.md)
+- [기술 선택과 이유](docs/adr/0001-tech-stack.md)
+
+의견과 기능 제안은 [이슈](https://github.com/lee-dohyun/picmill/issues)로 남겨 주세요. 한국어와 영어 모두 괜찮습니다.
+
+## 라이선스
+
+[Apache License 2.0](LICENSE)
