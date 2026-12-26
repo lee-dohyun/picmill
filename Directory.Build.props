@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <InvariantGlobalization>false</InvariantGlobalization>
-    <Version>0.0.1</Version>
+    <Version>0.1.0</Version>
     <Authors>PicMill contributors</Authors>
   </PropertyGroup>
   <ItemGroup>
