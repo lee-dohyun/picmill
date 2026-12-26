@@ -29,6 +29,7 @@ public class MainWindowTests
         var frame = window.CaptureRenderedFrame();
 
         Assert.NotNull(frame);
+        Assert.Equal("일부러 틀린 제목", window.Title);
         var directory = Environment.GetEnvironmentVariable("PICMILL_SCREENSHOTS") ?? Path.Combine(AppContext.BaseDirectory, "screenshots");
         Directory.CreateDirectory(directory);
         frame.Save(Path.Combine(directory, "main-window.png"), PngBitmapEncoderOptions.Default);
