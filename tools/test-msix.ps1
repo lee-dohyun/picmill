@@ -18,8 +18,8 @@ $certificate = New-SelfSignedCertificate -Type Custom -Subject 'CN=PicMill Devel
     -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
 $file = New-TemporaryFile
 try {
-    Export-Certificate $certificate -FilePath $file | Out-Null
-    Import-Certificate $file -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+    Export-Certificate -Cert $certificate -FilePath $file | Out-Null
+    Import-Certificate -FilePath $file -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
     & $signtool.FullName sign /fd SHA256 /sha1 $certificate.Thumbprint $Package
 
     Add-AppxPackage (Resolve-Path $Package).Path
