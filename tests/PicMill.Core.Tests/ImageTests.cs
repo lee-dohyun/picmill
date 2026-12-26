@@ -90,6 +90,19 @@ public class ImageTests : WorkspaceTest
     }
 
     [Fact]
+    public async Task 사진_정보는_결과에_남지_않는다()
+    {
+        var bytes = await File.ReadAllBytesAsync(Save("a.jpg", Solid(SKColors.Red), SKEncodedImageFormat.Jpeg), Token);
+        var photo = Path.Combine(Root, "photo.jpg");
+        await File.WriteAllBytesAsync(photo, [.. bytes[..2], .. ExifOrientation(1), .. bytes[2..]], Token);
+        foreach (var format in Enum.GetValues<ImageFormat>())
+        {
+            var output = await File.ReadAllBytesAsync(await RunOne(Options(format), photo), Token);
+            Assert.True(output.AsSpan().IndexOf("Exif"u8) < 0 && output.AsSpan().IndexOf("eXIf"u8) < 0 && output.AsSpan().IndexOf("EXIF"u8) < 0);
+        }
+    }
+
+    [Fact]
     public async Task 투명한_부분은_고른_배경색이_된다()
     {
         var half = SaveColor("half.png", new(255, 0, 0, 128));

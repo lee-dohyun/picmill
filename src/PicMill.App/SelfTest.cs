@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using PicMill.Core;
 
@@ -36,6 +37,7 @@ internal static class SelfTest
                 await Task.Delay(500);
                 await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                 results.Add(LibraryCheck.Measure("창 표시", () => Capture(window, Path.Combine(directory, "window.png"))));
+                results.Add(await ConvertAsync((MainWindow)window, directory));
 
                 var report = new
                 {
@@ -54,6 +56,46 @@ internal static class SelfTest
                 desktop.Shutdown(exitCode);
             }
         };
+    }
+
+    /// <summary>기본 화면에서 파일 500개를 실제로 변환하며 화면이 멈추는 시간을 잰다.</summary>
+    private static async Task<CheckResult> ConvertAsync(MainWindow window, string directory)
+    {
+        const int FileCount = 500;
+        const string Name = "화면에서 파일 500개 변환";
+        var watch = Stopwatch.StartNew();
+        try
+        {
+            var input = Directory.CreateDirectory(Path.Combine(directory, "input", "사진")).FullName;
+            await Task.Run(() =>
+            {
+                File.Copy(Path.Combine(directory, "sample.pdf"), Path.Combine(input, "문서.pdf"));
+                File.WriteAllText(Path.Combine(input, "손상된 사진.jpg"), "이미지가 아님");
+                for (var i = 3; i <= FileCount; i++) File.Copy(Path.Combine(directory, "cropped.jpg"), Path.Combine(input, $"사진 {i}.jpg"));
+            });
+            var model = window.Model;
+            model.OutputFolder = Path.Combine(directory, "output");
+            watch.Restart();
+            using var latency = new UiLatency();
+            await model.AddAsync([Path.GetDirectoryName(input)!]);
+            var job = model.StartAsync();
+            await Task.Delay(700);
+            Capture(window, Path.Combine(directory, "window-running.png"));
+            await job;
+            var elapsed = watch.ElapsedMilliseconds;
+            var longest = latency.Stop();
+            await Task.Delay(300);
+            Capture(window, Path.Combine(directory, "window-finished.png"));
+
+            var files = Directory.GetFiles(model.OutputFolder, "*", SearchOption.AllDirectories).Length;
+            var opened = await window.Launcher.LaunchDirectoryInfoAsync(new(model.ResultFolder!));
+            var passed = model.Summary == "성공 499개 · 실패 1개" && files == FileCount - 2 + LibraryCheck.PageCount && longest < 500 && opened;
+            return new(Name, passed, elapsed, $"{model.Summary}, 결과 {files}개, 화면이 멈춘 최대 시간 {longest}ms, 폴더 열기 {opened}");
+        }
+        catch (Exception e)
+        {
+            return new(Name, false, watch.ElapsedMilliseconds, e.ToString());
+        }
     }
 
     private static string Capture(Window window, string path)

@@ -11,6 +11,7 @@ C# / .NET 10과 Avalonia로 만들고, MSIX로 묶어 Microsoft Store에 올린�
 | 화면 | Avalonia 12 | MIT |
 | PDF를 이미지로 | PDFtoImage (PDFium) | MIT |
 | 이미지 처리, 이미지로 PDF 만들기 | SkiaSharp | MIT |
+| TIFF 읽기 (SkiaSharp가 지원하지 않음) | BitMiracle.LibTiff.NET | BSD-3-Clause |
 | 글자 추출 | RapidOcrNet + ONNX Runtime | Apache-2.0, MIT |
 | 한국어 모델 | korean_PP-OCRv5_mobile_rec (약 13MB) | Apache-2.0 |
 | 배포 | MSIX (Store가 무료로 서명) | - |
