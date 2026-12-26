@@ -7,3 +7,5 @@
 - AGPL·GPL 패키지를 추가하지 않는다. 새 패키지는 라이선스를 직접 확인한다.
 - 테스트 파일에 개인정보나 사용 허락이 없는 자료를 넣지 않는다.
 - Windows에서 확인하지 않은 동작을 확인했다고 쓰지 않는다.
+- PR을 올리기 전에 `dotnet test -c Release`와 `python tools/check_packages.py`를 실행한다.
+- `main`에는 직접 올릴 수 없다. PR의 자동 빌드 세 개가 모두 통과해야 합칠 수 있다.
