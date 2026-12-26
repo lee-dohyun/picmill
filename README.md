@@ -23,6 +23,17 @@
 - **원본을 덮어쓰지 않습니다.** 결과는 항상 새 파일로 저장합니다.
 - **무료이고 광고가 없습니다.**
 
+## 직접 빌드하기
+
+[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)가 필요합니다. Windows와 Linux에서 빌드됩니다.
+
+```
+dotnet test
+dotnet run --project src/PicMill.App
+```
+
+`dotnet run --project src/PicMill.App -- --self-test result`를 실행하면 변환과 글자 추출이 이 PC에서 동작하는지 확인하고 `result/report.json`에 결과를 남깁니다.
+
 ## 문서
 
 - [작업 계획](docs/PLAN.md)
