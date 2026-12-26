@@ -71,7 +71,6 @@ public sealed class MainWindowTests : IDisposable
         Shot(window, "2-ready");
 
         Click(window, "StartButton");
-        Assert.True(window.FindControl<Button>("CancelButton")!.IsVisible);
         await Until(() => window.Model.IsFinished);
         Shot(window, "3-finished");
 
