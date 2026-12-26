@@ -4,7 +4,7 @@
 
 여러 PDF와 이미지를 한 번에 변환하고, 크기를 맞추고, 자르고, 글자를 뽑아내는 Windows용 무료 오픈소스 앱입니다.
 
-> **상태: 계획 단계.** 아직 내려받을 수 있는 앱이 없습니다. 진행 상황은 [마일스톤](https://github.com/lee-dohyun/picmill/milestones)에서 볼 수 있습니다.
+> **상태: 개발 중.** 변환 기능은 동작하지만 아직 정식으로 배포한 버전은 없습니다. 진행 상황은 [마일스톤](https://github.com/lee-dohyun/picmill/milestones)에서 볼 수 있습니다.
 
 ## 만들려는 기능
 
@@ -16,6 +16,15 @@
 | Microsoft Store 등록 | v1.0 |
 
 그다음에 검토할 기능은 [`idea` 라벨](https://github.com/lee-dohyun/picmill/issues?q=is%3Aissue+is%3Aopen+label%3Aidea)에 모아 둡니다.
+
+## 지금 할 수 있는 일
+
+- PDF, PNG, JPG, WebP, BMP, GIF, TIFF를 PNG, JPG, WebP로 한꺼번에 바꿉니다. 폴더째 넣을 수도 있습니다.
+- PDF는 쪽 범위와 해상도를 고를 수 있고, 암호가 걸린 파일도 열 수 있습니다.
+- 휴대폰 사진의 방향과 색을 바로잡아 저장합니다. 촬영 위치 같은 사진 정보는 결과 파일에 남지 않습니다.
+- 저장할 폴더와 파일 이름을 정할 수 있습니다. 같은 이름이 있으면 번호를 붙이거나 건너뜁니다.
+
+움직이는 GIF와 WebP는 첫 장면만 저장합니다.
 
 ## 원칙
 
@@ -32,7 +41,7 @@ dotnet test
 dotnet run --project src/PicMill.App
 ```
 
-`dotnet run --project src/PicMill.App -- --self-test result`를 실행하면 변환과 글자 추출이 이 PC에서 동작하는지 확인하고 `result/report.json`에 결과를 남깁니다.
+`dotnet run --project src/PicMill.App -- --self-test result`를 실행하면 변환, 글자 추출, 화면이 이 PC에서 동작하는지 확인하고 `result/report.json`에 결과를 남깁니다.
 
 ## 문서
 

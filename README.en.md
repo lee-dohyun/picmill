@@ -4,7 +4,7 @@
 
 A free, open-source Windows app that converts, resizes, crops and extracts text from many PDFs and images at once.
 
-> **Status: planning.** There is nothing to download yet. Follow the [milestones](https://github.com/lee-dohyun/picmill/milestones) for progress.
+> **Status: in development.** Conversion works, but there is no official release yet. The interface is currently Korean only. Follow the [milestones](https://github.com/lee-dohyun/picmill/milestones) for progress.
 
 ## Planned features
 

@@ -7,7 +7,7 @@ namespace PicMill.Core.Sources;
 /// <summary>PNG, JPG, WebP, BMP, GIF를 읽는다. 확장자와 실제 형식이 달라도 내용으로 판단한다.</summary>
 public sealed class SkiaReader : ISourceReader
 {
-    private static readonly HashSet<string> Extensions = new(
+    internal static readonly HashSet<string> Extensions = new(
         [".png", ".jpg", ".jpeg", ".jpe", ".jfif", ".webp", ".bmp", ".dib", ".gif"], StringComparer.OrdinalIgnoreCase);
 
     public bool CanRead(string path) => Extensions.Contains(Path.GetExtension(path));
