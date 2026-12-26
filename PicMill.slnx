@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PicMill.App/PicMill.App.csproj" />
+    <Project Path="src/PicMill.Core/PicMill.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PicMill.App.Tests/PicMill.App.Tests.csproj" />
+    <Project Path="tests/PicMill.Core.Tests/PicMill.Core.Tests.csproj" />
+  </Folder>
+</Solution>
