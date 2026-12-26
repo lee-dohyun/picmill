@@ -1,0 +1,12 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PicMill.App.MainWindow"
+        Title="PicMill" Width="640" Height="360" MinWidth="400" MinHeight="260">
+  <StackPanel Margin="32" Spacing="16">
+    <TextBlock Text="PicMill" FontSize="28" FontWeight="SemiBold" />
+    <TextBlock TextWrapping="Wrap"
+               Text="아직 개발 중입니다. 변환 기능은 다음 버전부터 들어갑니다." />
+    <TextBlock Text="한글 입력 확인" />
+    <TextBox x:Name="InputBox" PlaceholderText="여기에 한글을 입력해 보세요" />
+  </StackPanel>
+</Window>
