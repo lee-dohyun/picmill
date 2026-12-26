@@ -20,6 +20,11 @@ REVIEWED = {
     "microsoft.ml.onnxruntime.managed": ("MIT", "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"),
 }
 
+# 패키지 안에 라이선스 파일이 없고 주소만 적힌 경우: (이름, 버전)마다 그 주소의 내용을 직접 읽고 추가한다.
+REVIEWED_URL = {
+    ("bitmiracle.libtiff.net", "2.4.660"): "BSD-3-Clause",
+}
+
 
 def allowed(expression: str) -> bool:
     """SPDX 표현식을 판단한다. OR은 하나만, AND는 모두 허용 목록에 있어야 한다."""
@@ -67,6 +72,8 @@ def main(root: Path) -> int:
         if kind == "expression":
             if not allowed(value):
                 errors.append(f"{name} {version}: 허용하지 않는 라이선스 {value}")
+        elif kind == "url" and (name.lower(), version) in REVIEWED_URL:
+            continue
         elif kind != "file" or REVIEWED.get(name.lower(), ("", ""))[1] != file_hash(folder / value.replace("\\", "/")):
             errors.append(f"{name} {version}: 라이선스를 직접 확인해야 함 ({kind}: {value or '없음'})")
 
