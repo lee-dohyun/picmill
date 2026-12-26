@@ -10,4 +10,7 @@
     <PackageReference Include="Avalonia.Headless.XUnit" />
     <ProjectReference Include="../../src/PicMill.App/PicMill.App.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="../PicMill.Core.Tests/Fixtures/password.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

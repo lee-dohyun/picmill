@@ -12,6 +12,9 @@
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <ProjectReference Include="../PicMill.Core/PicMill.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PicMill.App.Tests" />
+  </ItemGroup>
   <!-- 실행에 필요 없는 네이티브 디버그·링크 파일이 배포 파일을 키우지 않게 뺀다 -->
   <Target Name="DropNativeSymbols" AfterTargets="ComputeResolvedFilesToPublishList">
     <ItemGroup>
