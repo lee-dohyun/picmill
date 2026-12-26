@@ -5,12 +5,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -38,6 +39,8 @@ jobs:
       - run: dotnet restore
       - name: 패키지 라이선스와 버전 검사
         run: python tools/check_packages.py
+      - name: 버전 표기 검사
+        run: python tools/check_release.py
       - run: dotnet build -c Release --no-restore
       - run: dotnet test -c Release --no-build --logger "console;verbosity=detailed"
         env:
@@ -59,16 +62,29 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet publish src/PicMill.App -c Release -r win-x64 --self-contained -o artifacts/app
-      - name: 압축 파일로 실행
-        run: ./tools/run-self-test.ps1 -Executable artifacts/app/PicMill.exe -ResultDirectory artifacts/result/portable
+      - name: 라이선스 표시
+        run: python tools/make_notices.py artifacts/app
+      - name: 배포 파일 만들기
+        id: zip
+        run: |
+          $version = dotnet msbuild src/PicMill.App -getProperty:Version
+          $name = "PicMill-$version-win-x64"
+          New-Item -ItemType Directory "artifacts/release/$name" | Out-Null
+          Copy-Item artifacts/app/* "artifacts/release/$name" -Recurse
+          Compress-Archive "artifacts/release/$name" "artifacts/$name.zip"
+          "path=artifacts/$name.zip" >> $env:GITHUB_OUTPUT
+          "folder=$name" >> $env:GITHUB_OUTPUT
+          '{0:N1}MB' -f ((Get-Item "artifacts/$name.zip").Length / 1MB)
+      - name: 배포 파일을 풀어 실행
+        run: |
+          Expand-Archive '${{ steps.zip.outputs.path }}' "$env:RUNNER_TEMP/내려받은 파일"
+          ./tools/run-self-test.ps1 -Executable "$env:RUNNER_TEMP/내려받은 파일/${{ steps.zip.outputs.folder }}/PicMill.exe" -ResultDirectory artifacts/result/portable
+      - name: Visual C++ 런타임 없이 실행
+        run: ./tools/test-without-vc-runtime.ps1 -Executable "$env:RUNNER_TEMP/내려받은 파일/${{ steps.zip.outputs.folder }}/PicMill.exe" -ResultDirectory artifacts/result/no-vc-runtime
       - name: MSIX 만들기
         run: ./packaging/msix/build.ps1 -AppDirectory artifacts/app -Output artifacts/PicMill.msix
       - name: MSIX로 설치해 실행
         run: ./tools/test-msix.ps1 -Package artifacts/PicMill.msix -ResultDirectory artifacts/result/msix
-      - name: 크기
-        run: |
-          Compress-Archive artifacts/app/* artifacts/size.zip
-          'zip {0:N1}MB, msix {1:N1}MB' -f ((Get-Item artifacts/size.zip).Length / 1MB), ((Get-Item artifacts/PicMill.msix).Length / 1MB)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -76,6 +92,8 @@ jobs:
           path: artifacts/result
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: PicMill-win-x64
-          path: artifacts/app
+          # 압축 파일을 그대로 올린다. 이름은 파일 이름이 된다.
+          path: ${{ steps.zip.outputs.path }}
+          archive: false
+          if-no-files-found: error
           retention-days: 14

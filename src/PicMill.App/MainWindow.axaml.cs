@@ -15,6 +15,8 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = Model;
+        // 문제를 알릴 때 버전을 적을 수 있게 창 제목에 보여 준다
+        Title = $"PicMill {typeof(MainWindow).Assembly.GetName().Version!.ToString(3)}";
         Model.AskPassword = async (request, cancellation) =>
         {
             if (_skipLocked) return null;

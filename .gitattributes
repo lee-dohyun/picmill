@@ -5,3 +5,5 @@
 src/PicMill.Core/Models/*.txt text eol=lf
 *.pdf binary
 *.tif binary
+# 받은 원문을 그대로 둔다
+packaging/licenses/*.txt -text -diff
