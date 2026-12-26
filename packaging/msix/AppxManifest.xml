@@ -5,7 +5,7 @@
          xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
          IgnorableNamespaces="uap uap5 rescap">
-  <Identity Name="PicMill.Development" Publisher="CN=PicMill Development" Version="0.0.1.0" ProcessorArchitecture="x64" />
+  <Identity Name="PicMill.Development" Publisher="CN=PicMill Development" Version="0.1.0.0" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>PicMill</DisplayName>
     <PublisherDisplayName>PicMill Development</PublisherDisplayName>

@@ -4,7 +4,7 @@
 
 여러 PDF와 이미지를 한 번에 변환하고, 크기를 맞추고, 자르고, 글자를 뽑아내는 Windows용 무료 오픈소스 앱입니다.
 
-> **상태: 개발 중.** 변환 기능은 동작하지만 아직 정식으로 배포한 버전은 없습니다. 진행 상황은 [마일스톤](https://github.com/lee-dohyun/picmill/milestones)에서 볼 수 있습니다.
+> **상태: 개발 중.** v0.1.0 공개를 준비하고 있습니다. 진행 상황은 [마일스톤](https://github.com/lee-dohyun/picmill/milestones)에서 볼 수 있습니다.
 
 ## 만들려는 기능
 
@@ -32,6 +32,10 @@
 - **원본을 덮어쓰지 않습니다.** 결과는 항상 새 파일로 저장합니다.
 - **무료이고 광고가 없습니다.**
 
+## 설치
+
+Windows 10·11(x64)에서 씁니다. [배포 페이지](https://github.com/lee-dohyun/picmill/releases)에서 압축 파일을 내려받아 풀고 `PicMill.exe`를 실행하세요. 아직 서명이 없어 Windows 경고가 뜹니다. 이유와 파일 확인 방법은 [설치 안내](docs/INSTALL.md)에 있습니다.
+
 ## 직접 빌드하기
 
 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)가 필요합니다. Windows와 Linux에서 빌드됩니다.
@@ -45,11 +49,14 @@ dotnet run --project src/PicMill.App
 
 ## 문서
 
+- [설치 안내](docs/INSTALL.md)
+- [변경 내역](CHANGELOG.md)
 - [작업 계획](docs/PLAN.md)
+- [배포하는 방법](docs/RELEASING.md)
 - [기술 선택과 이유](docs/adr/0001-tech-stack.md)
 
 의견과 기능 제안은 [이슈](https://github.com/lee-dohyun/picmill/issues)로 남겨 주세요. 한국어와 영어 모두 괜찮습니다.
 
 ## 라이선스
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE). 포함한 외부 구성 요소의 라이선스는 배포 파일의 `THIRD-PARTY-NOTICES.txt`에 있습니다.
