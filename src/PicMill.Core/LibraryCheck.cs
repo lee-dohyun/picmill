@@ -107,6 +107,17 @@ public static class LibraryCheck
 
     private static string ReadText(string image)
     {
+        using var bitmap = SKBitmap.Decode(image);
+        var text = Recognize(bitmap);
+        var found = Lines.Count(text.Contains);
+        // 정확도 기준은 이슈 #17에서 정한다. 여기서는 한국어 모델이 읽히는지만 본다.
+        Require(text.Contains(Lines[2]), $"한국어를 읽지 못함: {text}");
+        return $"{Lines.Count}줄 중 {found}줄 일치: {text.ReplaceLineEndings(" / ")}";
+    }
+
+    /// <summary>이미지에서 글자를 읽는다. 정식 기능은 v0.3에서 만든다.</summary>
+    internal static string Recognize(SKBitmap bitmap)
+    {
         var models = Path.Combine(AppContext.BaseDirectory, "models");
         using var ocr = new RapidOcr();
         ocr.InitModels(
@@ -114,12 +125,7 @@ public static class LibraryCheck
             Path.Combine(models, "v5", "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx"),
             Path.Combine(models, "korean", "korean_PP-OCRv5_rec_mobile.onnx"),
             Path.Combine(models, "korean", "ppocrv5_korean_dict.txt"));
-        using var bitmap = SKBitmap.Decode(image);
-        var text = ocr.Detect(bitmap, RapidOcrOptions.Default).StrRes;
-        var found = Lines.Count(text.Contains);
-        // 정확도 기준은 이슈 #17에서 정한다. 여기서는 한국어 모델이 읽히는지만 본다.
-        Require(text.Contains(Lines[2]), $"한국어를 읽지 못함: {text}");
-        return $"{Lines.Count}줄 중 {found}줄 일치: {text.ReplaceLineEndings(" / ")}";
+        return ocr.Detect(bitmap, RapidOcrOptions.Default).StrRes;
     }
 
     private static void Require(bool condition, string message)

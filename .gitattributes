@@ -3,3 +3,5 @@
 *.png binary
 # 줄바꿈이 바뀌면 글자 번호가 어긋날 수 있다
 src/PicMill.Core/Models/*.txt text eol=lf
+*.pdf binary
+*.tif binary

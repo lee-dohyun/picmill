@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="BitMiracle.LibTiff.NET" />
     <PackageReference Include="PDFtoImage" />
     <!-- 모델 파일을 복사하는 빌드 규칙이 앱과 테스트에도 적용되게 한다 -->
     <PackageReference Include="RapidOcrNet" PrivateAssets="none" />
@@ -7,5 +8,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Models/*.onnx;Models/*.txt" Link="models/korean/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PicMill.Core.Tests" />
   </ItemGroup>
 </Project>
