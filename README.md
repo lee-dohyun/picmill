@@ -59,6 +59,10 @@ dotnet run --project src/PicMill.App
 
 의견과 기능 제안은 [이슈](https://github.com/lee-dohyun/picmill/issues)로 남겨 주세요. 한국어와 영어 모두 괜찮습니다.
 
+## 만든 사람
+
+이도현 ([@lee-dohyun](https://github.com/lee-dohyun))
+
 ## 라이선스
 
 [Apache License 2.0](LICENSE). 포함한 외부 구성 요소의 라이선스는 배포 파일의 `THIRD-PARTY-NOTICES.txt`에 있습니다.

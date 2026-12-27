@@ -27,6 +27,10 @@ Ideas for later are collected under the [`idea` label](https://github.com/lee-do
 
 The plan and issues are written in Korean. Feedback in English is welcome in [issues](https://github.com/lee-dohyun/picmill/issues).
 
+## Author
+
+Dohyun Lee ([@lee-dohyun](https://github.com/lee-dohyun))
+
 ## License
 
 [Apache License 2.0](LICENSE)
