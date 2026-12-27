@@ -10,7 +10,7 @@
   <path d="M44 66H114L152 104V208A14 14 0 0 1 138 222H44A14 14 0 0 1 30 208V80A14 14 0 0 1 44 66Z" fill="#FFF" stroke="#1B53D2" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/>
   <g fill="#B9C6DC"><rect x="48" y="92" width="46" height="11" rx="5.5"/><rect x="48" y="116" width="72" height="11" rx="5.5"/><rect x="48" y="140" width="72" height="11" rx="5.5"/><rect x="48" y="164" width="50" height="11" rx="5.5"/></g>
   <path d="M114 66L152 104H124A10 10 0 0 1 114 94Z" fill="#A9C8FF"/>
-  <g fill="#1B53D2" stroke="#1B53D2" stroke-linejoin="round"><use href="#sails" stroke-width="16"/><use href="#tower" stroke-width="22"/><circle cx="160" cy="152" r="7"/></g>
+  <g fill="#1B53D2" stroke="#1B53D2" stroke-linejoin="round"><use href="#sails" stroke-width="16"/><use href="#tower" stroke-width="22"/><circle cx="160" cy="147" r="9"/></g>
   <use href="#tower" fill="#FFF" stroke="#FFF" stroke-width="6" stroke-linejoin="round"/>
   <use href="#sails" fill="#FFC43D"/>
   <circle cx="186" cy="152" r="10" fill="#FFF"/>
