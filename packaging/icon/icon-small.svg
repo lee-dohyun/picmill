@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#1546C0"/></linearGradient>
+    <path id="tower" d="M176 150H184L200 226H160Z"/>
+    <g id="sails"><rect x="171.9" y="80" width="27" height="58" rx="5.9" transform="rotate(45 180 146)"/><rect x="171.9" y="80" width="27" height="58" rx="5.9" transform="rotate(135 180 146)"/><rect x="171.9" y="80" width="27" height="58" rx="5.9" transform="rotate(225 180 146)"/><rect x="171.9" y="80" width="27" height="58" rx="5.9" transform="rotate(315 180 146)"/></g>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#background)"/>
+  <path d="M92 26H162L200 64V162A14 14 0 0 1 186 176H92A14 14 0 0 1 78 162V40A14 14 0 0 1 92 26Z" fill="#22B883"/>
+  <path d="M68 46H138L176 84V182A14 14 0 0 1 162 196H68A14 14 0 0 1 54 182V60A14 14 0 0 1 68 46Z" fill="#FF7A66" stroke="#1B53D2" stroke-width="14" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M44 66H114L152 104V208A14 14 0 0 1 138 222H44A14 14 0 0 1 30 208V80A14 14 0 0 1 44 66Z" fill="#FFF" stroke="#1B53D2" stroke-width="14" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M114 66L152 104H124A10 10 0 0 1 114 94Z" fill="#A9C8FF"/>
+  <g fill="#1B53D2" stroke="#1B53D2" stroke-linejoin="round"><use href="#sails" stroke-width="20"/><use href="#tower" stroke-width="26"/><circle cx="154" cy="146" r="9"/></g>
+  <use href="#tower" fill="#FFF" stroke="#FFF" stroke-width="6" stroke-linejoin="round"/>
+  <use href="#sails" fill="#FFC43D"/>
+  <circle cx="180" cy="146" r="12" fill="#FFF"/>
+</svg>

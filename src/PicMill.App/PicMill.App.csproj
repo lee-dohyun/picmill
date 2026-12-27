@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>PicMill</AssemblyName>
     <RootNamespace>PicMill.App</RootNamespace>
+    <ApplicationIcon>Assets/PicMill.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
@@ -11,6 +12,9 @@
     <PackageReference Include="Avalonia.Desktop" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <ProjectReference Include="../PicMill.Core/PicMill.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/PicMill.ico" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="PicMill.App.Tests" />

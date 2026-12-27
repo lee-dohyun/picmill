@@ -79,6 +79,14 @@ jobs:
         run: |
           Expand-Archive '${{ steps.zip.outputs.path }}' "$env:RUNNER_TEMP/내려받은 파일"
           ./tools/run-self-test.ps1 -Executable "$env:RUNNER_TEMP/내려받은 파일/${{ steps.zip.outputs.folder }}/PicMill.exe" -ResultDirectory artifacts/result/portable
+      - name: 실행 파일 아이콘 확인
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          foreach ($size in 16, 32, 48, 256) {
+            $icon = [Drawing.Icon]::ExtractIcon((Resolve-Path artifacts/app/PicMill.exe).Path, 0, $size)
+            if (-not $icon) { throw 'PicMill.exe에 아이콘이 없습니다.' }
+            $icon.ToBitmap().Save("$PWD/artifacts/result/icon-$size.png")
+          }
       - name: Visual C++ 런타임 없이 실행
         run: ./tools/test-without-vc-runtime.ps1 -Executable "$env:RUNNER_TEMP/내려받은 파일/${{ steps.zip.outputs.folder }}/PicMill.exe" -ResultDirectory artifacts/result/no-vc-runtime
       - name: MSIX 만들기

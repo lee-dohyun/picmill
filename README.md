@@ -1,3 +1,5 @@
+<img src="packaging/icon/icon.svg" width="96" alt="">
+
 # PicMill
 
 [English](README.en.md)

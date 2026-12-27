@@ -33,6 +33,7 @@ public sealed class MainWindowTests : IDisposable
     {
         var window = Open();
         Assert.False(window.Model.CanStart);
+        Assert.NotNull(window.Icon);
         Shot(window, "1-empty");
         window.Close();
     }
