@@ -3,7 +3,7 @@
         xmlns:app="using:PicMill.App"
         x:Class="PicMill.App.MainWindow"
         x:DataType="app:MainViewModel"
-        Title="PicMill" Width="980" Height="680" MinWidth="760" MinHeight="480">
+        Title="PicMill" Icon="/Assets/PicMill.ico" Width="980" Height="680" MinWidth="760" MinHeight="480">
   <Window.Styles>
     <Style Selector="TextBlock.label">
       <Setter Property="FontWeight" Value="SemiBold" />
